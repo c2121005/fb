@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FB仿切</title>
+    <style>
+        body {
+            background-color: rgb(40, 40, 40);
+            height: 3000px;
+            margin: 0;
+            /* 歸零 */
+        }
+
+        #nav {
+            /* background-color: rgb(30, 30, 30); */
+            width: calc(100%);
+            height: calc(56px);
+            position: fixed;
+            /* 固定 */
+            top: 0;
+            left: 0;
+            z-index: 10;
+            /* 預防層級 */
+        }
+
+        #nav-left {
+            background-color: rgb(40, 40, 40);
+            width: calc(30%);
+            height: calc(100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #nav-fb {
+            background-color: brown;
+            width: calc(40px);
+            height: calc(40px);
+            border-radius: 50%;
+            position: relative;
+            top: 8px;
+            left: 15px;
+            background-image: url(./fb-svg/fb.svg);
+        }
+
+        #search {
+            background-color: rgb(62, 62, 62);
+            width: calc(280px);
+            height: calc(40px);
+            border-radius: 30px;
+            position: absolute;
+            top: 8px;
+            left: 65px;
+        }
+
+        #search-img {
+            /* background-color: white; */
+            width: calc(40px);
+            height: calc(40px);
+            border-radius: 30px;
+            background-image: url(./fb-svg/search.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #search-text {
+            /* background-color: white; */
+            width: calc(70%);
+            height: calc(30px);
+            border-radius: 30px;
+            position: absolute;
+            top: 5px;
+            left: 35px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            line-height: 30px;
+            text-align: left;
+        }
+
+        #nav-center {
+            background-color: rgb(40, 40, 40);
+            width: calc(39%);
+            height: calc(100%);
+            position: absolute;
+            top: 0;
+            left: 30%;
+        }
+
+        #nav-center-1 {
+            background-color: transparent;
+            width: 20%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-image: url(./fb-svg/home.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-center-1-dot {
+            background-color: rgba(255, 0, 0, 0.8);
+            width: calc(8px);
+            height: calc(8px);
+            border-radius: 50%;
+            position: absolute;
+            top: 23%;
+            left: 58%;
+        }
+
+        #nav-center-2 {
+            background-color: transparent;
+            width: 20%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 20%;
+            background-image: url(./fb-svg/people.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-center-3 {
+            background-color: transparent;
+            width: 20%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 40%;
+            background-image: url(./fb-svg/video.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-center-4 {
+            background-color: transparent;
+            width: 20%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 60%;
+            background-image: url(./fb-svg/shop.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-center-5 {
+            background-color: transparent;
+            width: 20%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 80%;
+            background-image: url(./fb-svg/game.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-right {
+            background-color: rgb(40, 40, 40);
+            width: calc(31%);
+            height: calc(100%);
+            position: absolute;
+            top: 0;
+            left: 69%;
+        }
+
+        #nav-right-1 {
+            background-color: transparent;
+            width: calc(40px);
+            height: calc(40px);
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: calc(100% - 55px);
+            background-image: url(./img/cat-id.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #nav-right-2 {
+            background-color: rgba(99, 99, 99, 0.4);
+            width: calc(40px);
+            height: calc(40px);
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: calc(100% - 103px);
+            background-image: url(./fb-svg/ring.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-right-3 {
+            background-color: rgba(99, 99, 99, 0.4);
+            width: calc(40px);
+            height: calc(40px);
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: calc(100% - 151px);
+            background-image: url(./fb-svg/message.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-right-4 {
+            background-color: rgba(99, 99, 99, 0.4);
+            width: calc(40px);
+            height: calc(40px);
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: calc(100% - 199px);
+            background-image: url(./fb-svg/menu.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #nav-right-1-dot {
+            background-color: rgb(40, 40, 40);
+            width: calc(13px);
+            height: calc(13px);
+            border-radius: 50%;
+            position: absolute;
+            top: 68%;
+            left: 70%;
+            background-image: url(./fb-svg/more.svg);
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #top {
+            background-color: rgb(40, 40, 40);
+            width: calc(100%);
+            height: calc(462px);
+            margin-top: 56px;
+            background: linear-gradient(to top, rgb(40, 40, 40), rgb(173, 173, 173));
+            /* 背景漸層 */
+        }
+
+        #banner {
+            background-color: transparent;
+            width: calc(62%);
+            height: calc(462px);
+            margin: auto;
+            background-image: url(./img/cat-background.jpg);
+            /* background-repeat: no-repeat; */
+            background-size: cover;
+            /* cover全覆蓋可以不用寫repeat */
+            background-position: bottom;
+            opacity: 0.9;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            position: relative;
+        }
+
+        #camera-cover {
+            background-color: white;
+            width: 136px;
+            height: 36px;
+            border-radius: 10px;
+            position: absolute;
+            right: 32px;
+            bottom: 18px;
+        }
+
+        #camera-cover-img {
+            /* background-color: red; */
+            width: 15px;
+            height: 13px;
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-image: url(./fb-svg/cameraDARK.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #camera-cover-text {
+            /* background-color: red; */
+            width: 100px;
+            height: 30px;
+            color: black;
+            border-radius: 5px;
+            position: absolute;
+            top: 3px;
+            left: 32px;
+            font-size: 15px;
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 30px;
+            text-align: center;
+        }
+
+        #mid {
+            background-color: rgb(40, 40, 40);
+            width: calc(62%);
+            height: calc(230px);
+            margin: auto;
+            position: relative;
+        }
+
+        #intro-left {
+            /* background-color: antiquewhite; */
+            width: calc(60%);
+            height: calc(100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #avatar {
+            background-color: transparent;
+            width: calc(168px);
+            height: calc(168px);
+            border-radius: 50%;
+            position: absolute;
+            top: 28px;
+            left: 50px;
+            background-image: url(./img/cat-id.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #avatar-camera {
+            background-color: rgb(40, 40, 40);
+            width: calc(35px);
+            height: calc(35px);
+            border-radius: 50%;
+            position: absolute;
+            top: 72%;
+            left: 75%;
+            background-image: url(./fb-svg/cameraLIGHT.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #intro-center-name {
+            /* background-color: aliceblue; */
+            width: calc(100%);
+            height: calc(30px);
+            position: absolute;
+            top: 80px;
+            left: 250px;
+            font-size: 30px;
+            color: white;
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 30px;
+            text-align: left;
+        }
+
+        #intro-center-friend {
+            /* background-color: aliceblue; */
+            width: calc(100%);
+            height: calc(30px);
+            position: absolute;
+            top: 115px;
+            left: 250px;
+            font-size: 15px;
+            color: white;
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 30px;
+            text-align: left;
+        }
+
+        #intro-right {
+            /* background-color: antiquewhite; */
+            width: calc(40%);
+            height: calc(100%);
+            position: absolute;
+            top: 0;
+            left: 60%;
+        }
+
+        #intro-right-story {
+            background-color: #0866FF;
+            width: 151px;
+            height: 36px;
+            border-radius: 10px;
+            position: absolute;
+            top: 80px;
+            right: calc(8% + 208px);
+        }
+
+        #intro-right-story-img {
+            /* background-color: red; */
+            width: 15px;
+            height: 13px;
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-image: url(./fb-svg/plus.png);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #intro-right-story-text {
+            /* background-color: red; */
+            width: 110px;
+            height: 30px;
+            color: white;
+            border-radius: 5px;
+            position: absolute;
+            top: 3px;
+            left: 32px;
+            font-size: 15px;
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 30px;
+            text-align: center;
+        }
+
+        #intro-right-info {
+            background-color: rgba(99, 99, 99, 0.4);
+            width: 136px;
+            height: 36px;
+            border-radius: 10px;
+            position: absolute;
+            top: 80px;
+            right: calc(8% + 60px);
+        }
+
+        #intro-right-info-img {
+            /* background-color: red; */
+            width: 18px;
+            height: 18px;
+            position: absolute;
+            top: 9px;
+            left: 12px;
+            background-image: url(./fb-svg/write.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #intro-right-info-text {
+            /* background-color: red; */
+            width: 110px;
+            height: 30px;
+            color: white;
+            border-radius: 5px;
+            position: absolute;
+            top: 3px;
+            left: 26px;
+            font-size: 15px;
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 30px;
+            text-align: center;
+        }
+
+        #intro-right-more {
+            background-color: rgba(99, 99, 99, 0.4);
+            width: 48px;
+            height: 36px;
+            border-radius: 10px;
+            position: absolute;
+            top: 80px;
+            right: 8%;
+            background-image: url(./fb-svg/more.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #line {
+            background-color: rgba(255, 255, 255, 0.3);
+            width: calc(94%);
+            height: calc(0.8px);
+            margin: auto;
+            position: relative;
+            top: 228px;
+        }
+
+        #btm {
+            background-color: rgb(40, 40, 40);
+            width: calc(58%);
+            height: calc(225px);
+            margin: auto;
+            position: relative;
+        }
+
+        #btm-left {
+            background-color: rgb(40, 40, 40);
+            width: calc(80%);
+            height: calc(225px);
+            position: absolute;
+        }
+
+        #btm-left-1 {
+            background-color: transparent;
+            width: calc(62px);
+            height: calc(60px);
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 60px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #btm-left-2 {
+            background-color: transparent;
+            width: calc(62px);
+            height: calc(60px);
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 60px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: calc(65px * 1);
+        }
+
+        #btm-left-3 {
+            background-color: transparent;
+            width: calc(62px);
+            height: calc(60px);
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 60px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: calc(65px * 2);
+        }
+
+        #btm-left-4 {
+            background-color: transparent;
+            width: calc(62px);
+            height: calc(60px);
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 60px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: calc(65px * 3);
+        }
+
+        #btm-left-5 {
+            background-color: transparent;
+            width: calc(62px);
+            height: calc(60px);
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 60px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: calc(65px * 4);
+        }
+
+        #btm-left-6 {
+            background-color: transparent;
+            width: calc(62px);
+            height: calc(60px);
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: Segoe UI Historic, SegoeUI, Helvetica, Arial, sans-serif;
+            font-weight: bolder;
+            line-height: 60px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: calc(65px * 5);
+        }
+
+        #btm-left-7 {
+            background-color: transparent;
+            width: calc(62px);
+            height: calc(60px);
+            position: absolute;
+            top: 0;
+            left: calc(65px * 5 + 30px);
+            background-image: url(./fb-svg/hardmore.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #btm-right {
+            background-color: rgb(40, 40, 40);
+            width: calc(20%);
+            height: calc(225px);
+            position: absolute;
+            left: 80%;
+        }
+
+        #btm-right-more {
+            background-color: rgba(99, 99, 99, 0.4);
+            width: 48px;
+            height: 36px;
+            border-radius: 10px;
+            position: absolute;
+            top: calc((62px - 36px) / 2);
+            right: 0;
+            background-image: url(./fb-svg/dot.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav">
+        <div id="nav-left">
+            <div id="nav-fb"></div>
+            <div id="search">
+                <div id="search-img"></div>
+                <div id="search-text">搜尋&nbsp;Facebook</div>
+            </div>
+        </div>
+        <div id="nav-center">
+            <div id="nav-center-1">
+                <div id="nav-center-1-dot"></div>
+            </div>
+            <div id="nav-center-2"></div>
+            <div id="nav-center-3"></div>
+            <div id="nav-center-4"></div>
+            <div id="nav-center-5"></div>
+        </div>
+        <div id="nav-right">
+            <div id="nav-right-1">
+                <div id="nav-right-1-dot"></div>
+            </div>
+            <div id="nav-right-2"></div>
+            <div id="nav-right-3"></div>
+            <div id="nav-right-4"></div>
+        </div>
+    </div>
+    <div id="top">
+        <div id="banner">
+            <div id="camera-cover">
+                <div id="camera-cover-img"></div>
+                <div id="camera-cover-text">編輯封面相片</div>
+            </div>
+        </div>
+    </div>
+    <div id="mid">
+        <div id="intro-left">
+            <div id="avatar">
+                <div id="avatar-camera"></div>
+            </div>
+            <div id="intro-center-name">莊涴羽</div>
+            <div id="intro-center-friend">0 位朋友</div>
+        </div>
+        <div id="intro-right">
+            <div id="intro-right-story">
+                <div id="intro-right-story-img"></div>
+                <div id="intro-right-story-text">新增到限時動態</div>
+            </div>
+            <div id="intro-right-info">
+                <div id="intro-right-info-img"></div>
+                <div id="intro-right-info-text">編輯個人檔案</div>
+            </div>
+            <div id="intro-right-more"></div>
+        </div>
+        <div id="line"></div>
+    </div>
+    <div id="btm">
+        <div id="btm-left">
+            <div id="btm-left-1">全部</div>
+            <div id="btm-left-2">關於</div>
+            <div id="btm-left-3">朋友</div>
+            <div id="btm-left-4">相片</div>
+            <div id="btm-left-5">Reel</div>
+            <div id="btm-left-6">更多</div>
+            <div id="btm-left-7"></div>
+        </div>
+        <div id="btm-right">
+            <div id="btm-right-more"></div>
+        </div>
+    </div>
+</body>
+
+</html>
